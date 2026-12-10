@@ -962,7 +962,13 @@ final class certification_test extends \advanced_testcase {
 
         $certification1 = $certificationgenerator->create_certification();
         $certification2 = $certificationgenerator->create_certification(['sources' => ['manual' => []]]);
-        $certification3 = $certificationgenerator->create_certification(['sources' => ['manual' => [], 'selfassignment' => []]]);
+        /** @var \tool_muprog_generator $programgenerator */
+        $programgenerator = $this->getDataGenerator()->get_plugin_generator('tool_muprog');
+        $program1 = $programgenerator->create_program();
+        $certification3 = $certificationgenerator->create_certification([
+            'programid1' => $program1->id,
+            'sources' => ['manual' => [], 'selfassignment' => []],
+        ]);
         $source3 = $DB->get_record('tool_mucertify_source', ['certificationid' => $certification3->id, 'type' => 'selfassignment'], '*', MUST_EXIST);
         $certification4 = $certificationgenerator->create_certification(['sources' => ['selfassignment' => []]]);
 
