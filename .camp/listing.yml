@@ -16,6 +16,3 @@ labels:
 links:
   docs: https://github.com/mutms/moodle-tool_mucatalog#readme
   issues: https://github.com/mutms/moodle-tool_mucatalog/issues
-badges:
-  - endpoint: https://mdlshield.com/api/badge/tool_mucatalog
-    link: https://mdlshield.com/plugins/tool_mucatalog
